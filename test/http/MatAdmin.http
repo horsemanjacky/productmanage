@@ -1,0 +1,219 @@
+@server=http://localhost:4004
+@username=no_user_found_for_roles_Admin
+@password=
+
+
+### Mproduct
+# @name Mproduct_GET
+GET {{server}}/odata/v4/mat-admin/Mproduct
+Authorization: Basic {{username}}:{{password}}
+
+
+### Mproduct Drafts GET
+# @name Mproduct_Drafts_GET
+GET {{server}}/odata/v4/mat-admin/Mproduct?$filter=(IsActiveEntity eq false)
+Authorization: Basic {{username}}:{{password}}
+
+
+### Mproduct Draft POST
+# @name Mproduct_Draft_POST
+POST {{server}}/odata/v4/mat-admin/Mproduct
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "matl_no": "Mproduct-462400",
+  "matl_desc": "matl_desc-462400",
+  "date": "2011-10-05T16:00:00.000Z"
+}
+
+
+### Result from POST request above
+@draftID={{Mproduct_Draft_POST.response.body.$.plant}}
+
+
+### Mproduct Draft PATCH
+# @name Mproduct_Draft_Patch
+PATCH {{server}}/odata/v4/mat-admin/Mproduct(plant={{draftID}},IsActiveEntity=false)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "matl_no": "Mproduct-462400",
+  "matl_desc": "matl_desc-462400",
+  "date": "2011-10-05T16:00:00.000Z"
+}
+
+
+### Mproduct Draft Prepare
+# @name Mproduct_Draft_Prepare
+POST {{server}}/odata/v4/mat-admin/Mproduct(plant={{draftID}},IsActiveEntity=false)/MatAdmin.draftPrepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Mproduct Draft Activate
+# @name Mproduct_Draft_Activate
+POST {{server}}/odata/v4/mat-admin/Mproduct(plant={{draftID}},IsActiveEntity=false)/MatAdmin.draftActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Dproduct
+# @name Dproduct_GET
+GET {{server}}/odata/v4/mat-admin/Dproduct
+Authorization: Basic {{username}}:{{password}}
+
+
+### Dproduct Drafts GET
+# @name Dproduct_Drafts_GET
+GET {{server}}/odata/v4/mat-admin/Dproduct?$filter=(IsActiveEntity eq false)
+Authorization: Basic {{username}}:{{password}}
+
+
+### Dproduct Draft POST
+# @name Dproduct_Draft_POST
+POST {{server}}/odata/v4/mat-admin/Dproduct
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "matl_no": "Dproduct-29779173",
+  "scustomer": "r-29779173",
+  "scust_product": "scust_product-29779173",
+  "smat_type": {
+    "code": "ZTOL"
+  },
+  "sprt_type": "9173",
+  "die_gross": 1273738.113,
+  "version": 45,
+  "active": false,
+  "sprt_spec": "sprt_spec-29779173",
+  "createdAt": "2019-03-14T16:00:00.000Z",
+  "createdBy": "createdBy.hq9r9@example.com",
+  "modifiedAt": "2009-12-17T16:00:00.000Z",
+  "modifiedBy": "modifiedBy.hq9r9@example.com"
+}
+
+
+### Result from POST request above
+@draftID={{Dproduct_Draft_POST.response.body.$.plant}}
+
+
+### Dproduct Draft PATCH
+# @name Dproduct_Draft_Patch
+PATCH {{server}}/odata/v4/mat-admin/Dproduct(plant={{draftID}},IsActiveEntity=false)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "matl_no": "Dproduct-29779173",
+  "scustomer": "r-29779173",
+  "scust_product": "scust_product-29779173",
+  "smat_type": {
+    "code": "ZTOL"
+  },
+  "sprt_type": "9173",
+  "die_gross": 1273738.113,
+  "version": 45,
+  "active": false,
+  "sprt_spec": "sprt_spec-29779173",
+  "createdAt": "2019-03-14T16:00:00.000Z",
+  "createdBy": "createdBy.hq9r9@example.com",
+  "modifiedAt": "2009-12-17T16:00:00.000Z",
+  "modifiedBy": "modifiedBy.hq9r9@example.com"
+}
+
+
+### Dproduct Draft Prepare
+# @name Dproduct_Draft_Prepare
+POST {{server}}/odata/v4/mat-admin/Dproduct(plant={{draftID}},IsActiveEntity=false)/MatAdmin.draftPrepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Dproduct Draft Activate
+# @name Dproduct_Draft_Activate
+POST {{server}}/odata/v4/mat-admin/Dproduct(plant={{draftID}},IsActiveEntity=false)/MatAdmin.draftActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### SmatType
+# @name SmatType_GET
+GET {{server}}/odata/v4/mat-admin/SmatType
+Authorization: Basic {{username}}:{{password}}
+
+
+### SmatType
+# @name SmatType_POST
+POST {{server}}/odata/v4/mat-admin/SmatType
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "code": "ZTOL"
+}
+
+
+### SmatType
+# @name SmatType_PATCH
+PATCH {{server}}/odata/v4/mat-admin/SmatType/ZTOL
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "code": "ZTOL"
+}
+
+
+### SmatType
+# @name SmatType_DELETE
+DELETE {{server}}/odata/v4/mat-admin/SmatType/ZTOL
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### NewProd
+# @name NewProd_GET
+GET {{server}}/odata/v4/mat-admin/NewProd
+Authorization: Basic {{username}}:{{password}}
+
+
+### NewProd
+# @name NewProd_POST
+POST {{server}}/odata/v4/mat-admin/NewProd
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "plant": "4900",
+  "email": "email-22064900"
+}
+
+
+### NewProd
+# @name NewProd_PATCH
+PATCH {{server}}/odata/v4/mat-admin/NewProd/4900
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "plant": "4900",
+  "email": "email-22064900"
+}
+
+
+### NewProd
+# @name NewProd_DELETE
+DELETE {{server}}/odata/v4/mat-admin/NewProd/4900
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}

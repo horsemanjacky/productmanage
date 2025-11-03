@@ -4,6 +4,7 @@ using {managed} from '@sap/cds/common';
 
 
 entity Mproduct {
+
     key plant     : String(4);
     key matl_no   : String(20);
         matl_desc : String(40);
@@ -29,9 +30,6 @@ entity NewProd {
         email : String(50);
 
 }
-
-
-
 
 
 entity SmatType {

@@ -3,10 +3,6 @@
     {
       "name": "$XSAPPNAME.Admin",
       "description": "Admin"
-    },
-    {
-      "name": "$XSAPPNAME.AuthenticatedUser",
-      "description": "AuthenticatedUser"
     }
   ],
   "attributes": [],
@@ -16,14 +12,6 @@
       "description": "generated",
       "scope-references": [
         "$XSAPPNAME.Admin"
-      ],
-      "attribute-references": []
-    },
-    {
-      "name": "AuthenticatedUser",
-      "description": "generated",
-      "scope-references": [
-        "$XSAPPNAME.AuthenticatedUser"
       ],
       "attribute-references": []
     }

@@ -1,0 +1,181 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Mproduct
+# @name Mproduct_GET
+GET {{server}}/odata/v4/mat-api/Mproduct
+Authorization: Basic {{username}}:{{password}}
+
+
+### Mproduct
+# @name Mproduct_POST
+POST {{server}}/odata/v4/mat-api/Mproduct
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "plant": "3702",
+  "matl_no": "Mproduct-11453702",
+  "matl_desc": "matl_desc-11453702",
+  "date": "2022-07-06T16:00:00.000Z"
+}
+
+
+### Mproduct
+# @name Mproduct_PATCH
+PATCH {{server}}/odata/v4/mat-api/Mproduct(plant='3702',matl_no='Mproduct-11453702')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "plant": "3702",
+  "matl_no": "Mproduct-11453702",
+  "matl_desc": "matl_desc-11453702",
+  "date": "2022-07-06T16:00:00.000Z"
+}
+
+
+### Mproduct
+# @name Mproduct_DELETE
+DELETE {{server}}/odata/v4/mat-api/Mproduct(plant='3702',matl_no='Mproduct-11453702')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Dproduct
+# @name Dproduct_GET
+GET {{server}}/odata/v4/mat-api/Dproduct
+Authorization: Basic {{username}}:{{password}}
+
+
+### Dproduct
+# @name Dproduct_POST
+POST {{server}}/odata/v4/mat-api/Dproduct
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "plant": "2852",
+  "matl_no": "Dproduct-15712852",
+  "scustomer": "r-15712852",
+  "scust_product": "scust_product-15712852",
+  "smat_type": {
+    "code": "ZPPK"
+  },
+  "sprt_type": "2852",
+  "die_gross": 8413198.522,
+  "version": 1,
+  "active": true,
+  "sprt_spec": "sprt_spec-15712852",
+  "createdAt": "2010-05-16T16:00:00.000Z",
+  "createdBy": "createdBy.9cs44@example.com",
+  "modifiedAt": "2019-10-30T16:00:00.000Z",
+  "modifiedBy": "modifiedBy.9cs44@example.org"
+}
+
+
+### Dproduct
+# @name Dproduct_PATCH
+PATCH {{server}}/odata/v4/mat-api/Dproduct(plant='2852',matl_no='Dproduct-15712852')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "plant": "2852",
+  "matl_no": "Dproduct-15712852",
+  "scustomer": "r-15712852",
+  "scust_product": "scust_product-15712852",
+  "smat_type": {
+    "code": "ZPPK"
+  },
+  "sprt_type": "2852",
+  "die_gross": 8413198.522,
+  "version": 1,
+  "active": true,
+  "sprt_spec": "sprt_spec-15712852",
+  "createdAt": "2010-05-16T16:00:00.000Z",
+  "createdBy": "createdBy.9cs44@example.com",
+  "modifiedAt": "2019-10-30T16:00:00.000Z",
+  "modifiedBy": "modifiedBy.9cs44@example.org"
+}
+
+
+### Dproduct
+# @name Dproduct_DELETE
+DELETE {{server}}/odata/v4/mat-api/Dproduct(plant='2852',matl_no='Dproduct-15712852')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SmatType
+# @name SmatType_GET
+GET {{server}}/odata/v4/mat-api/SmatType
+Authorization: Basic {{username}}:{{password}}
+
+
+### SmatType
+# @name SmatType_POST
+POST {{server}}/odata/v4/mat-api/SmatType
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "code": "ZPPK"
+}
+
+
+### SmatType
+# @name SmatType_PATCH
+PATCH {{server}}/odata/v4/mat-api/SmatType/ZPPK
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "code": "ZPPK"
+}
+
+
+### SmatType
+# @name SmatType_DELETE
+DELETE {{server}}/odata/v4/mat-api/SmatType/ZPPK
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### NewProd
+# @name NewProd_GET
+GET {{server}}/odata/v4/mat-api/NewProd
+Authorization: Basic {{username}}:{{password}}
+
+
+### NewProd
+# @name NewProd_POST
+POST {{server}}/odata/v4/mat-api/NewProd
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "plant": "1310",
+  "email": "jacky.liu02@sap.com"
+}
+
+
+### NewProd
+# @name NewProd_PATCH
+PATCH {{server}}/odata/v4/mat-api/NewProd/1141
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "plant": "1141",
+  "email": "email-4681141"
+}
+
+
+### NewProd
+# @name NewProd_DELETE
+DELETE {{server}}/odata/v4/mat-api/NewProd/1141
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
